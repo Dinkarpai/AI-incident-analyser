@@ -1,9 +1,11 @@
+import os
+
 import streamlit as st
 import requests
 import pandas as pd
 import matplotlib.pyplot as plt
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 st.set_page_config(page_title="AI Incident Log Analyzer", layout="wide")
 
@@ -60,7 +62,7 @@ with tab1:
             st.warning("Please enter a log message.")
         else:
             try:
-                res = requests.post(f"{API_URL}/predict", json={"log_text": log_text})
+                res = requests.post(f"{API_URL}/predict", json={"log_text": log_text}, timeout=30)
 
                 if res.status_code != 200:
                     st.error(f"API Error: {res.status_code} - {res.text}")
@@ -134,7 +136,7 @@ with tab2:
     if file is not None:
         try:
             files = {"file": (file.name, file.getvalue(), "text/csv")}
-            res = requests.post(f"{API_URL}/upload-csv", files=files)
+            res = requests.post(f"{API_URL}/upload-csv", files=files, timeout=120)
 
             if res.status_code != 200:
                 st.error(f"API Error: {res.status_code} - {res.text}")

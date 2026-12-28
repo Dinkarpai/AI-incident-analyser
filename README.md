@@ -26,6 +26,7 @@ Inspired by my experience supporting enterprise IT services at Orange Business S
 - Pandas and NumPy
 - Matplotlib
 - Joblib
+- Docker and Docker Compose (local container setup)
 
 ## How It Works
 
@@ -77,7 +78,30 @@ git clone https://github.com/Dinkarpai/AI-incident-analyser.git
 cd AI-incident-analyser
 ```
 
-Create and activate a virtual environment on macOS/Linux:
+### Option 1: Docker Compose
+
+Requires Docker Desktop or Docker Engine with Docker Compose v2. From the project root:
+
+```bash
+docker compose up --build
+```
+
+The image installs the pinned Python dependencies and trains the models using the included sample dataset. Compose starts the FastAPI service, waits for its health check, and then starts the Streamlit service.
+
+```text
+Browser (localhost:8501) → Streamlit → FastAPI (api:8000) → ML models
+```
+
+- Streamlit interface: http://localhost:8501
+- API documentation: http://localhost:8000/docs
+- Check service status: `docker compose ps`
+- Stop and remove containers: `docker compose down` (from a second terminal).
+
+Both published ports are bound to localhost for local testing. The frontend uses the Compose service name `api` for backend requests. Stop any existing local Uvicorn or Streamlit processes using the same ports before starting Compose.
+
+### Option 2: Run with Python
+
+Create and activate a Python 3.12 virtual environment on macOS/Linux:
 
 ```bash
 python3 -m venv venv
@@ -123,13 +147,16 @@ AI-incident-analyser/
 ├── frontend/            # Streamlit interface
 ├── model/               # Model training and artifacts
 ├── data/raw/            # Incident dataset
+├── Dockerfile           # Python environment and model training
+├── compose.yaml         # API, frontend and startup health check
+├── .dockerignore        # Excluded build files
 ├── requirements.txt     # Python dependencies
 └── README.md
 ```
 
 ## Limitations and Future Development
 
-This is a personal, locally run prototype, not a production incident-management system. Predictions require human review. Future improvements include containerized deployment, validation with additional datasets, stronger upload safeguards, authentication and automated tests.
+This is a personal, locally run prototype, not a production incident-management system. Predictions require human review. Future improvements include validation with additional datasets, stronger upload safeguards, authentication, automated tests and production deployment hardening.
 
 ## Author
 
