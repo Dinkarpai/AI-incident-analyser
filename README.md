@@ -52,6 +52,22 @@ Inspired by my experience supporting enterprise IT services at Orange Business S
 
 Results depend on the trained models and dataset. Impact counts and suggested resolutions are estimates, not verified production findings.
 
+## Application Screenshots
+
+The following screenshots show the actual Streamlit interface running locally with sample incident data.
+
+### Single incident analysis
+
+![Single incident analysis](screenshots/incident-analyzer-single.png)
+
+### Batch incident analysis
+
+![Batch analysis](screenshots/incident-analyzer-batch.png)
+
+### Incident charts
+
+![Incident charts](screenshots/incident-analyzer-charts.png)
+
 ## Getting Started
 
 Clone the repository:
